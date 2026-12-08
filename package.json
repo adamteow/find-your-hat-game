@@ -1,0 +1,23 @@
+{
+  "name": "find-your-hat-game",
+  "version": "1.0.0",
+  "description": "find your hat game",
+  "homepage": "https://github.com/adamteow/find-your-hat-game#readme",
+  "bugs": {
+    "url": "https://github.com/adamteow/find-your-hat-game/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adamteow/find-your-hat-game.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "prompt-sync": "^4.2.0"
+  }
+}
