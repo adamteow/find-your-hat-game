@@ -1,3 +1,5 @@
+// TODO: Find your hat challenge project
+
 // const prompt = require("prompt-sync")({ sigint: true });
 import promptSync from "prompt-sync";
 import process from "process";
