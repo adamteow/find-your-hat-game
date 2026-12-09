@@ -71,8 +71,12 @@ class Field {
   // TODO: setHat positions the hat along a random x and y position within field array
   // !! TODO: Ensure that that HAT does not sit on field[0][0]
   setHat() {
-    const x = Math.floor(Math.random() * ROWS);
-    const y = Math.floor(Math.random() * COLS);
+    let x = 0;
+    let y = 0;
+    do {
+      x = Math.floor(Math.random() * ROWS);
+      y = Math.floor(Math.random() * COLS);
+      } while (this.field[x][y] === HOLE || x === 0 && y ===0)
     this.field[x][y] = HAT;
   }
 
@@ -113,7 +117,8 @@ class Field {
 
   // !! TODO: updateGame Assessment Challenge
   updateGame(key) {
-    const input = key.toUpperCase();
+    const input = key.toUpperCase(); 
+    // set the next row and col of the player
     let nextRow = this.playerRow; // set the next row to the player's current row
     let nextCol = this.playerCol; // set the next col to the player's current col
 
@@ -127,8 +132,8 @@ class Field {
         nextRow--; // decrement the player row by 1
         break;
       case DOWN:
-        nextRow++;
-        break; // increment the player row by 1
+        nextRow++; // increment the player row by 1
+        break; 
       case LEFT:
         nextCol--; // decrement the player col by 1
         break;
@@ -142,31 +147,32 @@ class Field {
     // if player goes over the boundary
     if (
       nextRow < 0 ||
-      nextRow > this.field.length ||
+      nextRow > ROWS ||
       nextCol < 0 ||
-      nextCol > this.field.length
+      nextCol > COLS
     ) {
       console.log(FEEDBACK_OUT_MSG);
       this.gamePlay = false; // set the gameplay to false
       process.exit();
     }
 
-    const nextStep = this.field[nextRow][nextCol]; // get the step value at the next position
+    const nextStep = this.field[nextRow][nextCol]; // get the value of the next position
 
     // if players reaches a hole
     if (nextStep === HOLE) {
       console.log(FEEDBACK_LOSE_MSG);
       this.gamePlay = false; // set the gameplay to false
       process.exit();
-      return;
     }
+
     // if player reaches the hat
     if (nextStep === HAT) {
       console.log(FEEDBACK_WIN_MSG);
       this.gamePlay = false; // set the gameplay to false
       process.exit();
-      return;
     }
+
+    // "animate" the player's movement 
     this.field[this.playerRow][this.playerCol] = GRASS; // replace player's original positon with grass
     this.playerRow = nextRow; // set player's new y positon
     this.playerCol = nextCol; // set player's new x position
@@ -177,7 +183,7 @@ class Field {
   start() {
     this.gamePlay = true; // set the gameplay to true
     this.playerRow = 0; // set the player row to random position
-    this.playerCol = 0; // set the player col to random positin
+    this.playerCol = 0; // set the player col to random position
     this.field[this.playerRow][this.playerCol] = PLAYER; // set the play at
 
     this.setHat(); // call method setHat() to set the random hat position
@@ -204,3 +210,5 @@ const field = new Field(map);
 
 // TODO: Invoke method start(...) from the instance of game object
 field.start();
+
+
